@@ -1,0 +1,87 @@
+/* Mobile first: base styles are for phones */
+nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: var(--shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: .25s;
+  max-height: 80vh;
+  overflow: auto
+}
+
+nav.open {
+  visibility: visible;
+  opacity: 1;
+  transform: none
+}
+
+@media (min-width:760px) {
+  .split {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start
+  }
+
+  .hero {
+    grid-template-columns: 1.3fr 1fr;
+    min-height: 85vh
+  }
+}
+
+@media (min-width:1000px) {
+  .burger {
+    display: none
+  }
+
+  nav {
+    position: static;
+    flex-direction: row;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+    padding: 0;
+    gap: 1.3rem;
+    background: none
+  }
+
+  .journey {
+    grid-template-columns: repeat(7, 1fr);
+    gap: .5rem
+  }
+
+  .journey li {
+    border-left: 0;
+    border-top: 6px solid var(--purple);
+    text-align: center
+  }
+}
+
+@media (min-width:760px) {
+  .story {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .story .oval {
+    order: 2;
+    min-height: 360px;
+    border-radius: 0;
+    border-bottom-left-radius: 35% 70%;
+  }
+}
+
+/* على الموبايل تبقى تحت بعض */
+@media (max-width:599px) {
+  #certificates {
+    grid-template-columns: 1fr
+  }
+}
