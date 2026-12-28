@@ -12,8 +12,7 @@ let filter = 'all';
 const link = (text, href, cls) => el('a', { className: `btn ${cls}`, textContent: text, href, target: '_blank', rel: 'noopener' });
 const tags = p => el('ul', { className: 'tags' }, ...p.tech.map(t => el('li', { textContent: t })));
 
-// لون الخط اللي فوق كل كارد بالترتيب (العاشر مؤقت)
-const colors = ['#b36df7','#e67e22','#dfd3e5','#1362a2','#080709','#14a89d','#2e9e5b','#d3e5e9','#4e5f6f','#d62839'];
+const colors = ['#b36df7', '#e67e22', '#dfd3e5', '#1362a2', '#080709', '#14a89d', '#2e9e5b', '#d3e5e9', '#4e5f6f', '#d62839'];
 
 function card(p) {
   const shot = el('div', { className: 'shot' }, el('span', { textContent: p.title }));

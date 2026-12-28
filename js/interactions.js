@@ -28,6 +28,10 @@ export function initNav() {
   burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.addEventListener('click', e => e.target.closest('a') && setMenu(false));
   addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+  // يقفل المنيو لو لمستي أي مكان برّاها
+  document.addEventListener('pointerdown', e => {
+    if (!menu.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
 
   const spy = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
@@ -82,7 +86,7 @@ export function initForm() {
   };
   fields.forEach(f => f.addEventListener('blur', () => f.value && check(f)));
 
-    form.addEventListener('submit', async e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const bad = fields.filter(f => !check(f));
     if (bad.length) return bad[0].focus();

@@ -416,25 +416,9 @@ time {
   flex: 1
 }
 
-.body .actions {
-  margin-top: auto
-}
-
 .body .btn {
   padding: .4rem .8rem;
   font-size: .85rem
-}
-
-dialog {
-  margin: auto;
-  width: min(560px, 92vw);
-  border: 0;
-  border-radius: var(--r);
-  padding: var(--gap)
-}
-
-dialog::backdrop {
-  background: rgb(23 32 51/.65)
 }
 
 .journey {
@@ -455,14 +439,6 @@ dialog::backdrop {
   font: 700 1.3rem 'Plus Jakarta Sans', sans-serif;
   color: var(--deep);
   margin-top: var(--gap)
-}
-
-.repos {
-  list-style: none;
-  display: grid;
-  gap: .75rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  overflow-wrap: anywhere
 }
 
 form {

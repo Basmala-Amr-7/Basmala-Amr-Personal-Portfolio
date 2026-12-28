@@ -1,4 +1,8 @@
-/* Mobile first: base styles are for phones */
+/* =========================================
+   1) كل الشاشات (الأساس)
+   ========================================= */
+
+/* المنيو */
 nav {
   position: absolute;
   top: 100%;
@@ -25,6 +29,63 @@ nav.open {
   transform: none
 }
 
+/* خلفية الهيدر */
+.hero {
+  position: relative;
+  isolation: isolate
+}
+
+.hero::before {
+  inset: 0 calc(50% - 50vw);
+  height: auto;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+
+/* About */
+#about {
+  padding-top: 5rem
+}
+
+#about .tablet-links {
+  display: none
+}
+
+/* ال6 روابط في صف واحد */
+#contact .actions {
+  flex-wrap: nowrap;
+  gap: 4px
+}
+
+#contact .actions .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+  padding: .45rem 2px;
+  border-width: 1px;
+  font-size: clamp(10px, 2.4vw, 15px);
+  white-space: nowrap
+}
+
+/* الفوتر لازق تحت */
+html {
+  background: var(--deep)
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column
+}
+
+footer {
+  margin-top: auto;
+  width: 100%
+}
+
+/* =========================================
+   2) تابلت ولابتوب (من 760px)
+   ========================================= */
 @media (min-width:760px) {
   .split {
     grid-template-columns: 1.6fr 1fr;
@@ -35,8 +96,22 @@ nav.open {
     grid-template-columns: 1.3fr 1fr;
     min-height: 85vh
   }
+
+  .story {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .story .oval {
+    order: 2;
+    min-height: 360px;
+    border-radius: 0;
+    border-bottom-left-radius: 35% 70%
+  }
 }
 
+/* =========================================
+   3) لابتوب (من 1000px)
+   ========================================= */
 @media (min-width:1000px) {
   .burger {
     display: none
@@ -66,21 +141,100 @@ nav.open {
   }
 }
 
-@media (min-width:760px) {
-  .story {
-    grid-template-columns: 1fr 1fr
+/* =========================================
+   4) تابلت وتليفون (لحد 999px)
+   ========================================= */
+@media (max-width:999px) {
+  #form {
+    gap: .6rem;
+    padding: 1rem
   }
 
-  .story .oval {
-    order: 2;
-    min-height: 360px;
-    border-radius: 0;
-    border-bottom-left-radius: 35% 70%;
+  #form textarea {
+    min-height: 80px;
+    max-height: 220px;
+    field-sizing: content
   }
 }
 
-/* على الموبايل تبقى تحت بعض */
+/* =========================================
+   5) تابلت بس
+   ========================================= */
+@media (min-width:600px) and (max-width:999px) {
+  html {
+    font-size: 18px
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.2rem)
+  }
+
+  h2 {
+    font-size: 1.9rem
+  }
+
+  section {
+    padding: 3.5rem 0
+  }
+}
+
+@media (min-width:760px) and (max-width:999px) {
+  #about>div:first-of-type .actions {
+    display: none
+  }
+
+  #about .tablet-links {
+    display: flex;
+    flex-direction: column
+  }
+
+  #about .tablet-links .btn {
+    justify-content: center
+  }
+
+  #contact {
+    grid-template-columns: 1fr
+  }
+}
+
+/* =========================================
+   6) تليفون بس (لحد 599px)
+   ========================================= */
 @media (max-width:599px) {
+  html {
+    font-size: 14px
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.4rem)
+  }
+
+  h2 {
+    font-size: 1.55rem
+  }
+
+  h3 {
+    font-size: 1.1rem
+  }
+
+  section {
+    padding: 3rem 0
+  }
+
+  input,
+  textarea {
+    font-size: 16px
+  }
+
+  .portrait {
+    width: min(230px, 62%)
+  }
+
+  .blob {
+    width: 60px;
+    height: 60px
+  }
+
   #certificates {
     grid-template-columns: 1fr
   }
